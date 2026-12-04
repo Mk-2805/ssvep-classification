@@ -35,3 +35,18 @@ pytest -q
 Zhu, F. et al. (2021) 'An open dataset for wearable SSVEP-based brain-computer interfaces',
 *Sensors*, 21(4), 1256. Data: http://bci.med.tsinghua.edu.cn/download.html. The data is not
 redistributed here; `download_data.py` fetches it.
+
+## Results (S001–S010, wet electrodes, mean ± SD over subjects)
+
+| Pipeline | SVM | Bayes | KNN |
+| --- | --- | --- | --- |
+| DWT coefficients, no selection | **79.1 ± 11.1** | 73.0 ± 11.8 | 70.9 ± 11.6 |
+| DWT band power, tree ensemble | 73.9 ± 11.8 | 73.9 ± 12.4 | 73.5 ± 12.2 |
+| DWT band power, single tree | 68.5 ± 10.9 | 68.5 ± 11.1 | 67.8 ± 11.2 |
+| DWT statistics, single tree (2021 method) | 54.7 ± 4.6 | 54.0 ± 4.9 | 53.8 ± 4.3 |
+| *Leaky: selector fitted on all data* | *82.4 ± 6.7* | *82.9 ± 6.9* | *83.2 ± 6.8* |
+| CCA reference (no training) | 96.8 ± 3.7 | | |
+
+Accuracy in %, averaged over all 66 target pairs. Full tables in `results/`.
+
+![Accuracy per subject](figures/accuracy_per_subject.png)

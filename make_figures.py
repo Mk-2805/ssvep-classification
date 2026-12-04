@@ -14,7 +14,7 @@ def main():
     df = pd.read_csv(ROOT / "results" / "per_subject.csv")
     out = ROOT / "figures"
     out.mkdir(exist_ok=True)
-    main_cond = df[(df.feature_set == "dwt_freqpow") & (df.selection == "forest") & (~df.leaky)]
+    main_cond = df[(df.feature_set == "dwt_coef") & (df.selection == "none") & (~df.leaky)]
     cca = df[df.classifier == "CCA"]
     order = ["SVM", "Bayes", "KNN"]
 
@@ -33,7 +33,7 @@ def main():
     ax.set_xticks(range(len(subjects)), subjects)
     ax.set_ylabel("Accuracy (%)")
     ax.set_ylim(0, 100)
-    ax.set_title("Binary accuracy per subject (66 pairs, leave-one-block-out)")
+    ax.set_title("Binary accuracy per subject: DWT coefficients, no selection, vs CCA")
     ax.legend(ncol=4, fontsize=8, loc="lower left")
     ax.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()
